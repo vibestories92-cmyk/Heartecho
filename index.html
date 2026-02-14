@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeartEcho 💖</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    overflow: hidden;
+    text-align: center;
+    color: #fff;
+    transition: background 1s ease;
+  }
+
+  .page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+  .page.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  h1 {
+    font-size: 3em;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ffc0cb, 0 0 30px #ff69b4;
+    transition: all 0.5s ease-in-out;
+  }
+
+  .button {
+    padding: 15px 40px;
+    margin: 10px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: #ff69b4;
+    color: #fff;
+    box-shadow: 0 0 10px #ff69b4;
+    transition: 0.3s;
+  }
+  .button:hover { transform: scale(1.1); }
+
+  .hearts {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('https://i.imgur.com/5bKQbZK.png') no-repeat center center;
+    background-size: contain;
+    animation: floatUp 5s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(1); opacity:1; }
+    100% { transform: translateY(-10vh) scale(0.5); opacity:0; }
+  }
+
+  /* Final text glowing */
+  #finalText {
+    font-size: 50px;
+    text-shadow: 0 0 20px #fff, 0 0 40px #ffc0cb, 0 0 60px #ff69b4;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Page 1: Question -->
+<div class="page active" id="page1">
+  <h1>Do you love me?</h1>
+  <button class="button" onclick="nextPage('page2')">Yes</button>
+  <button class="button" onclick="funNo()">No</button>
+</div>
+
+<!-- Page 2: Cute Message -->
+<div class="page" id="page2">
+  <h1>I love you, baby 💖</h1>
+  <p>You’re my favorite person! Happy Valentine! 🎁</p>
+  <button class="button" onclick="nextPage('page3')">Next</button>
+</div>
+
+<!-- Page 3: Final Page -->
+<div class="page" id="page3">
+  <h1 id="finalText">I miss you 💖</h1>
+</div>
+
+<script>
+// Smooth Page Transition
+function nextPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Fun No button reaction
+function funNo() {
+  alert("Are you sure? 😏 Click Yes, please!");
+}
+
+// Soft pulsing glow on final text
+const finalText = document.getElementById('finalText');
+let grow = true;
+setInterval(() => {
+  let current = parseInt(window.getComputedStyle(finalText).fontSize);
+  if (grow) {
+    finalText.style.fontSize = (current + 1) + "px";
+    if (current > 60) grow = false;
+  } else {
+    finalText.style.fontSize = (current - 1) + "px";
+    if (current < 50) grow = true;
+  }
+}, 300);
+
+// Create floating hearts
+for(let i=0;i<20;i++){
+  let heart = document.createElement('div');
+  heart.className = 'hearts';
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.animationDelay = Math.random()*5 + 's';
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
